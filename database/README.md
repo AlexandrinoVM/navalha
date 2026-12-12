@@ -1,7 +1,11 @@
 # Banco MySQL do Navalha
 
 MySQL 8.4 em container, com a tabela `users` criada na primeira subida
-(`init/01-schema.sql`, mesmo formato do modelo `User` do app).
+(`init/01-schema.sql`).
+
+> **Status:** este banco é opcional e **não é usado pelo app** hoje. O app guarda serviços, barbeiros
+> e agendamentos localmente com Room (`core:data`, arquivo `navalha.db`). O schema abaixo ainda
+> não cobre agendamentos.
 
 ## Subir
 
@@ -33,5 +37,6 @@ Os scripts de `init/` só rodam com o volume vazio. Mudou o schema? `down -v` e 
 ## Observação
 
 O app Android não conecta direto no MySQL: o caminho certo é app → API → banco.
-Quando houver API, troque o `InMemoryUserStore` (core:data) por um `HttpUserStore`
-que implementa o mesmo `IUserStore`; o resto do app não muda.
+Quando houver API, dá para criar uma implementação HTTP dos contratos `IAppointmentStore` e
+`ICatalogStore` (em `core:data`) no lugar das versões Room (`RoomAppointmentStore` e
+`RoomCatalogStore`), e o restante do app não muda.
