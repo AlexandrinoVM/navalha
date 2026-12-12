@@ -1,0 +1,18 @@
+services:
+  mysql:
+    build: .
+    container_name: navalha-mysql
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - navalha-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  navalha-mysql-data:
